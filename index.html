@@ -29,7 +29,7 @@ button{font:inherit;cursor:pointer}
 .who{margin-left:auto;display:flex;align-items:center;gap:8px;white-space:nowrap;color:var(--mut)}
 .av{width:34px;height:34px;border-radius:50%;background:var(--hl);color:var(--blue);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
 .wrap{display:grid;grid-template-columns:300px minmax(0,1fr)}
-.wrap.closed{grid-template-columns:0 minmax(0,1fr)}
+.wrap.closed{grid-template-columns:minmax(0,1fr)}
 .drawer{position:sticky;top:60px;height:calc(100vh - 60px);overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding:12px 10px 30px}
 .wrap.closed .drawer{display:none}
 .dh{display:flex;justify-content:space-between;align-items:center;padding:4px 6px 12px}
@@ -49,13 +49,13 @@ button{font:inherit;cursor:pointer}
 .dot.done{background:#1f9d55;border-color:#1f9d55}
 main{padding:20px max(3vw,16px) 60px;max-width:1120px;width:100%;margin:0 auto}
 .openbtn{display:none}
-.wrap.closed .openbtn{display:grid;position:fixed;left:10px;top:70px;z-index:20;background:var(--bg);border:1px solid var(--line)}
+.wrap.closed .openbtn{display:grid;background:var(--bg);border:1px solid var(--line)}
 h1{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:10px 0 14px;font-weight:700}
 .tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:24px;overflow-x:auto}
 .tabs a{padding:12px 18px;white-space:nowrap;border-bottom:3px solid transparent}
 .tabs a.on{color:var(--ink);border-color:var(--blue)}
 .card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;margin-bottom:22px;background:var(--bg)}
-.sh{display:flex;align-items:center;gap:12px}
+.sh{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .sh h2{font-size:22px;margin:0;flex:1}
 .cb{width:40px;height:40px;border-radius:50%;border:0;background:var(--hl);color:var(--blue);display:grid;place-items:center;flex:none;font-size:14px}
 .card.fold .cb span{transform:rotate(-90deg)}
@@ -116,7 +116,7 @@ input[type=file]{font-size:14px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d2125;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;display:none;max-width:90vw}
 footer{border-top:1px solid var(--line);margin-top:30px;padding-top:14px;color:var(--mut);font-size:13px}
 @media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}.drawer{position:fixed;left:0;top:60px;bottom:0;width:min(320px,88vw);z-index:25;box-shadow:0 0 0 100vmax rgba(0,0,0,.35)}.who span{display:none}.top nav{gap:12px}}
-@media(max-width:600px){.top nav a:not(.on){display:none}.act{flex-wrap:wrap}.act .mark{margin-left:58px}table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--mut);font-size:12px}}
+@media(max-width:600px){.top{gap:10px}.logo span{font-size:14px}.top nav a:not(.on){display:none}main{padding-top:12px}.card{padding:14px 12px;border-radius:12px}.sh h2{font-size:19px}.banner{min-height:150px}.banner .tag{padding:12px 14px}.banner .tag span{font-size:13px}.btns .btn{flex:1 1 100%;text-align:center}.qr{flex-direction:column;text-align:center}.act{padding:12px 10px}.tabs a{padding:10px 12px}.act{flex-wrap:wrap}.act .mark{margin-left:58px}table{font-size:13px}th,td{padding:6px 5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-weight:600;color:var(--mut);font-size:12px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
