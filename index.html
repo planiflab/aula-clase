@@ -85,6 +85,11 @@ h1{font-size:clamp(26px,3.2vw,34px);line-height:1.15;margin:10px 0 14px;font-wei
 .qr{display:flex;gap:16px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:12px}
 .qr img{width:120px;height:120px;flex:none;background:#fff;border-radius:6px}
 .qr p{margin:4px 0 0;color:var(--mut)}
+.deck{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border:1px solid var(--line);border-radius:10px;background:#0d1b2a;outline:none}
+.sl{flex:0 0 100%;min-width:0;scroll-snap-align:start;margin:0}
+.sl img{display:block;width:100%;height:auto;border:0;border-radius:0}
+.dnav{display:flex;align-items:center;justify-content:center;gap:16px;margin:12px 0}
+#cnt{font-variant-numeric:tabular-nums;min-width:5em;text-align:center}
 .back{display:inline-block;margin-bottom:8px}
 .page{max-width:820px}
 .page h2{font-size:22px;margin:26px 0 8px}
@@ -157,6 +162,7 @@ const SECS=[
   {id:'guia',k:'Página',c:'c-cont',i:'page',t:'Guía de laboratorio',d:'Las preguntas que vamos respondiendo durante la clase.',href:'#guia'},
   {id:'planilla',k:'Archivo',c:'c-cont',i:'xls',t:'Planilla para completar (Excel)',d:'Las pestañas 1 y 2 vienen resueltas. Hoy completás la pestaña 3, celdas amarillas.',file:'archivos/Planilla_Guido_para_completar.xlsx',fn:'Planilla_Guido_para_completar.xlsx'},
   {id:'guiadoc',k:'Archivo',c:'c-cont',i:'doc',t:'Impresos para la clase (Word)',d:'Guía de laboratorio, lámina de resultados y consigna del foro, para imprimir.',file:'archivos/Impresos_para_la_clase.docx',fn:'Impresos_para_la_clase.docx'},
+  {id:'verppt',k:'Página',c:'c-cont',i:'img',t:'Presentación de la clase (ver en línea)',d:'Las diapositivas para mirar sin descargar nada. Pasalas con las flechas o deslizando.',href:'#presentacion'},
   {id:'ppt',k:'Archivo',c:'c-cont',i:'doc',t:'Presentación de la clase (PowerPoint)',d:'Las diapositivas que usamos en el laboratorio, para repasar en casa.',file:'archivos/Micro-clase_correlacion_nieve_caudal.pptx',fn:'Micro-clase_correlacion_nieve_caudal.pptx'},
   {id:'mapa',k:'Imagen',c:'c-cont',i:'img',t:'Mapa de las cuatro cuencas y sus estaciones de aforo',d:'Mendoza, Tunuyán, Diamante y Atuel. Relieve y cuencas derivados del Copernicus DEM.',href:'#mapa'},
   {id:'mapaA4',k:'Archivo',c:'c-cont',i:'img',t:'Mapa de las cuencas en A4 (imagen para imprimir)',d:'El mismo mapa en alta resolución, tamaño A4.',file:'archivos/mapa_cuencas_A4.png',fn:'mapa_cuencas_A4.png'},
@@ -189,12 +195,13 @@ function act(a){
 function course(){
   return `<div class="card ${folded.general?'fold':''}" id="sec-general"><div class="sh"><button class="cb" data-fold="general" aria-label="Plegar sección"><span>▼</span></button><h2>General</h2><a href="#curso" id="foldAll">${Object.values(folded).some(Boolean)?'Expandir todo':'Colapsar todo'}</a></div><div class="sbody">
   <div class="banner"><img src="img/banner.jpg" alt="Relieve sombreado de la cordillera en la cuenca alta del río Mendoza"><div class="tag"><b>¿Cuánto depende el río Mendoza de la nieve?</b><span>Unidad II · Correlaciones entre variables hidrometeorológicas · Laboratorio</span></div></div>
-  <div class="btns"><a class="btn" href="#guia" style="text-decoration:none">Guía de la clase</a><a class="btn" href="#foro" style="text-decoration:none">Foro de la hora virtual</a><button class="btn sec" data-dl="planilla">Descargar planilla</button><button class="btn sec" data-dl="ppt">Descargar la presentación</button></div>
+  <div class="btns"><a class="btn" href="#guia" style="text-decoration:none">Guía de la clase</a><a class="btn" href="#foro" style="text-decoration:none">Foro de la hora virtual</a><button class="btn sec" data-dl="planilla">Descargar planilla</button><a class="btn sec" href="#presentacion" style="text-decoration:none">Ver la presentación</a></div>
   <div class="qr"><img src="img/qr.png" alt="Código QR para entrar a esta aula"><div><b>Entrá desde el celular</b><p>Escaneá el código para abrir esta aula, descargar la planilla y la presentación y participar del foro.</p></div></div>
   <p class="note">Relieve sombreado de elaboración propia a partir del Copernicus DEM GLO-90 (ESA), Andes centrales entre Uspallata y el Aconcagua.</p></div></div>`+
   SECS.slice(1).map(s=>`<div class="card ${folded[s.id]?'fold':''}" id="sec-${s.id}"><div class="sh"><button class="cb" data-fold="${s.id}" aria-label="Plegar sección"><span>▼</span></button><h2>${esc(s.name)}</h2></div><div class="sbody"><p class="summ">${esc(s.sum)}</p>${s.acts.map(act).join('')}</div></div>`).join('');
 }
 const BACK='<a class="back" href="#curso">← Volver al curso</a>';
+function pres(){const n=19;return `${BACK}<div class="page" style="max-width:1000px"><h2 style="margin-top:4px">Presentación de la clase</h2><div class="deck" id="deck" tabindex="0" aria-label="Diapositivas">${Array.from({length:n},(_,i)=>`<figure class="sl"><img src="img/diapositivas/d${String(i+1).padStart(2,'0')}.jpg" alt="Diapositiva ${i+1}" loading="${i<2?'eager':'lazy'}"></figure>`).join('')}</div><div class="dnav"><button class="btn sec" id="prevS" aria-label="Diapositiva anterior">←</button><span id="cnt">1 / ${n}</span><button class="btn sec" id="nextS" aria-label="Diapositiva siguiente">→</button></div><div class="btns"><button class="btn sec" data-dl="ppt">Descargar el PowerPoint</button></div></div>`}
 function guia(){return `${BACK}<div class="page"><h2 style="margin-top:4px">Guía de laboratorio</h2>
 <p class="note">Técnicas en Geografía Física · Laboratorio · Unidad II: correlaciones entre variables hidrometeorológicas</p>
 <div class="q"><b>Pregunta de la clase:</b> ¿Cuánto depende el caudal del río Mendoza de la nieve que cae en la cordillera? ¿Podemos estimar el caudal de un año a partir de la nieve?</div>
@@ -242,13 +249,15 @@ ${sub==='foro-nuevo'?formHTML('new'):''}
 function part(){return `<div class="page"><h2 style="margin-top:4px">Participantes</h2><div class="scroll"><table><thead><tr><th>Nombre</th><th>Rol</th></tr></thead><tbody><tr><td>Luis Verdugo</td><td>Docente</td></tr></tbody></table></div><p class="note">Aula de demostración. Los estudiantes se suman al publicar en el foro.</p></div>`}
 function calif(){return `<div class="page"><h2 style="margin-top:4px">Calificaciones</h2><p>La evaluación de esta clase es formativa. La guía y las preguntas de control se revisan durante el laboratorio, y la publicación del foro se valora con estos criterios.</p>${critT()}</div>`}
 function readImg(inp){return new Promise(res=>{const f=inp.files&&inp.files[0];if(!f)return res('');const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,900/im.width);const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.82))};im.onerror=()=>res('');im.src=r.result};r.readAsDataURL(f)})}
+function deckInit(){const d=$('#deck');if(!d)return;const sl=[...d.children];const cur=()=>Math.round(d.scrollLeft/d.clientWidth);const go=k=>{const i=Math.max(0,Math.min(sl.length-1,k));d.scrollTo({left:i*d.clientWidth,behavior:'smooth'})};d.addEventListener('scroll',()=>{$('#cnt').textContent=(cur()+1)+' / '+sl.length},{passive:true});$('#prevS').onclick=()=>go(cur()-1);$('#nextS').onclick=()=>go(cur()+1);d.onkeydown=e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}};done.verppt=true;store.set('aula.done',done)}
 function render(){
   const h=location.hash.slice(1)||'curso';
   const tab=h.startsWith('foro')?'foro':['participantes','calificaciones'].includes(h)?h:'curso';
   document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.t===tab));
   const v=$('#view');
-  v.innerHTML=h==='guia'?guia():h==='mapa'?mapa():h==='figura'?figura():h.startsWith('foro')?foro(h):h==='participantes'?part():h==='calificaciones'?calif():course();
+  v.innerHTML=h==='presentacion'?pres():h==='guia'?guia():h==='mapa'?mapa():h==='figura'?figura():h.startsWith('foro')?foro(h):h==='participantes'?part():h==='calificaciones'?calif():course();
   idx();
+  if(h==='presentacion')deckInit();
   if(['guia','mapa','figura','foro'].includes(h)&&!done[h]){done[h]=true;store.set('aula.done',done);idx()}
 }
 document.addEventListener('click',e=>{
