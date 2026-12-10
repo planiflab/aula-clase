@@ -156,9 +156,10 @@ const SECS=[
  {id:'clase',name:'Clase. ¿Cuánto depende el río Mendoza de la nieve?',sum:'Correlación entre nieve satelital y caudal. Último tema de la Unidad II, antes del taller de dendrocronología. Trabajamos en parejas con la planilla y la guía, 35 minutos de laboratorio.',acts:[
   {id:'guia',k:'Página',c:'c-cont',i:'page',t:'Guía de laboratorio',d:'Las preguntas que vamos respondiendo durante la clase.',href:'#guia'},
   {id:'planilla',k:'Archivo',c:'c-cont',i:'xls',t:'Planilla para completar (Excel)',d:'Las pestañas 1 y 2 vienen resueltas. Hoy completás la pestaña 3, celdas amarillas.',file:'archivos/Planilla_Guido_para_completar.xlsx',fn:'Planilla_Guido_para_completar.xlsx'},
-  {id:'guiadoc',k:'Archivo',c:'c-cont',i:'doc',t:'Guía de laboratorio para imprimir (Word)',d:'La misma guía, con los cuadros para completar a mano.',file:'archivos/Guia_de_laboratorio.docx',fn:'Guia_de_laboratorio.docx'},
+  {id:'guiadoc',k:'Archivo',c:'c-cont',i:'doc',t:'Impresos para la clase (Word)',d:'Guía de laboratorio, lámina de resultados y consigna del foro, para imprimir.',file:'archivos/Impresos_para_la_clase.docx',fn:'Impresos_para_la_clase.docx'},
   {id:'ppt',k:'Archivo',c:'c-cont',i:'doc',t:'Presentación de la clase (PowerPoint)',d:'Las diapositivas que usamos en el laboratorio, para repasar en casa.',file:'archivos/Micro-clase_correlacion_nieve_caudal.pptx',fn:'Micro-clase_correlacion_nieve_caudal.pptx'},
   {id:'mapa',k:'Imagen',c:'c-cont',i:'img',t:'Mapa de las cuatro cuencas y sus estaciones de aforo',d:'Mendoza, Tunuyán, Diamante y Atuel. Relieve y cuencas derivados del Copernicus DEM.',href:'#mapa'},
+  {id:'mapaA4',k:'Archivo',c:'c-cont',i:'img',t:'Mapa de las cuencas en A4 (imagen para imprimir)',d:'El mismo mapa en alta resolución, tamaño A4.',file:'archivos/mapa_cuencas_A4.png',fn:'mapa_cuencas_A4.png'},
   {id:'figura',k:'Imagen',c:'c-cont',i:'img',t:'Nieve y caudal del río Mendoza, 2000-01 a 2023-24',d:'Dispersión, recta y r con 24 años hidrológicos.',href:'#figura'}]},
  {id:'datos',name:'Datos públicos que usamos',sum:'Todas las series de la clase se pueden descargar de estas fuentes abiertas.',acts:[
   {id:'snih',k:'URL',c:'c-comm',i:'url',t:'SNIH, Base de Datos Hidrológica Integrada',d:'Caudales medios mensuales. Estación 1413 Guido (río Mendoza) y las estaciones del foro.',ext:'https://snih.hidricosargentina.gob.ar/Filtros.aspx'},
@@ -195,23 +196,23 @@ function course(){
 }
 const BACK='<a class="back" href="#curso">← Volver al curso</a>';
 function guia(){return `${BACK}<div class="page"><h2 style="margin-top:4px">Guía de laboratorio</h2>
-<p class="note">Técnicas en Geografía Física · Laboratorio · Unidad II, correlaciones entre variables hidrometeorológicas</p>
-<div class="q"><b>Pregunta de la clase.</b> ¿Cuánto depende el caudal del río Mendoza de la nieve que cae en la cordillera? ¿Podemos estimar el caudal de un año a partir de la nieve?</div>
-<p><b>Archivo.</b> Planilla_Guido_para_completar.xlsx. Las pestañas 1 y 2 vienen resueltas y son lo que ya hicimos en las clases anteriores. Hoy completás la pestaña 3 (celdas amarillas; la primera fila trae la fórmula de ejemplo, copiala y arrastrala hacia abajo).</p>
-<div class="btns"><button class="btn" data-dl="planilla">Descargar la planilla</button><button class="btn sec" data-dl="guiadoc">Guía para imprimir (Word)</button></div>
+<p class="note">Técnicas en Geografía Física · Laboratorio · Unidad II: correlaciones entre variables hidrometeorológicas</p>
+<div class="q"><b>Pregunta de la clase:</b> ¿Cuánto depende el caudal del río Mendoza de la nieve que cae en la cordillera? ¿Podemos estimar el caudal de un año a partir de la nieve?</div>
+<p><b>Archivo:</b> Planilla_Guido_para_completar.xlsx. Las pestañas 1 y 2 vienen resueltas: son lo que ya hicimos en las clases anteriores. Hoy completás la pestaña 3 (celdas amarillas; la primera fila trae la fórmula de ejemplo, copiala y arrastrala hacia abajo).</p>
+<div class="btns"><button class="btn" data-dl="planilla">Descargar la planilla</button><button class="btn sec" data-dl="guiadoc">Impresos para imprimir (Word)</button></div>
 <h3>A. Inicio · La pregunta y el mapa</h3>
 <div class="scroll"><table class="stack"><thead><tr><th>Serie</th><th>¿A qué objeto del mapa pertenece?</th><th>Tipo de geometría</th><th>¿Cómo se midió?</th></tr></thead><tbody><tr><td>Caudal medio mensual</td><td></td><td></td><td></td></tr><tr><td>Cobertura nival (SCA, imágenes de 8 días)</td><td></td><td></td><td></td></tr></tbody></table></div>
-<p>1. Mi hipótesis. “Creo que el caudal anual del río Mendoza depende de la nieve ______ (mucho / poco / no sé) porque ______”.</p>
+<p>1. Mi hipótesis: “Creo que el caudal anual del río Mendoza depende de la nieve ______ (mucho / poco / no sé) porque ______”.</p>
 <h3>B. Repaso · Lo que ya sabemos de la serie (pestañas 1 y 2)</h3>
 <p>2. Para comparar nieve y caudal vamos a usar promedios por año hidrológico (julio a junio). ¿Qué componente del modelo aditivo desaparece al anualizar? ¿Por qué conviene quitarla antes de correlacionar?</p>
 <h3>C. Pestaña 3 · El gráfico de dispersión y el coeficiente r</h3>
-<p>3. Antes de calcular, mirá la nube de puntos. ¿Sube, baja o no muestra forma? ¿Hay algún año que se aparte del resto?</p>
+<p>3. Antes de calcular, mirá la nube de puntos: ¿sube, baja o no muestra forma? ¿Hay algún año que se aparte del resto?</p>
 <p>4. ¿Este r prueba que la nieve explica el caudal? ¿Qué otras fuentes de agua tiene el río?</p>
 <h3>D. Pestaña 3 · La recta y una estimación propia</h3>
 <p>5. ¿Qué significa físicamente la ordenada a? ¿Usarías esta recta para un año con 15 % de cobertura? ¿Por qué?</p>
 <h3>E. Cierre · Antes del satélite y de los aforos (anticipo del taller)</h3>
 <p>6. Si un año no coincide, ¿qué explicaciones posibles hay? Pensá en dónde crece el árbol y qué mide.</p>
-<div class="q"><b>Antes de irte.</b> En una línea, ¿qué te dice r y qué no te dice?</div></div>`}
+<div class="q"><b>Antes de irte.</b> En una línea: ¿qué te dice r y qué no te dice?</div></div>`}
 function mapa(){return `${BACK}<div class="page" style="max-width:1000px"><h2 style="margin-top:4px">Mapa de las cuatro cuencas y sus estaciones de aforo</h2><figure><img src="img/mapa.jpg" alt="Mapa de las cuencas de los ríos Mendoza, Tunuyán, Diamante y Atuel con las estaciones Guido, Valle de Uco, La Jaula y El Sosneado"><figcaption>Relieve y cuencas derivados del Copernicus DEM GLO-90 (ESA); estaciones según coordenadas publicadas por el INA; límites, ríos y ciudades de Natural Earth. Elaboración propia.</figcaption></figure></div>`}
 function figura(){return `${BACK}<div class="page"><h2 style="margin-top:4px">Nieve y caudal del río Mendoza, 2000-01 a 2023-24</h2><figure><img src="img/nieve_caudal.png" alt="Gráfico de dispersión entre la cobertura nival media anual y el caudal medio anual en Guido, con la recta Q = −28,9 + 1,66 · SCA"><figcaption>Cobertura nival satelital (cálculo propio con NASA MODIS MOD10A2) y caudal medio anual (SNIH, estación Guido), por año hidrológico. r = 0,74, R² = 0,54, n = 24. Error de la recta (RMSE) 9,1 m³/s. Rango observado de la nieve entre 33 % y 54 %.</figcaption></figure></div>`}
 const SEED=[{id:'d0',title:'Consigna y dudas sobre el foro',posts:[{a:'Luis Verdugo',r:'Docente',t:'',b:'Abro este tema para dudas sobre la consigna. Si te trabás con el acondicionamiento de tu serie (meses faltantes o fechas desfasadas), contá acá qué encontraste y lo resolvemos entre todos.'}]}];
